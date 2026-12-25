@@ -1,0 +1,26 @@
+const k=process.argv[2];const S=(p,a)=>p.evaluate(a);
+const J={
+inter:async(p,s)=>{await S(p,()=>{document.querySelector('[data-x=src]').click()});await p.waitForTimeout(300);await p.click('#ax');
+ await S(p,()=>{document.querySelector('[data-t=mont]').click();document.querySelector('[data-k=arref]').click();__c.st.playing=false;for(let i=0;i<3000;i++)__c.passo(.02)});const a=await S(p,()=>[__c.Q.dead,__c.S.we|0]);
+ await S(p,()=>{document.querySelector('[data-k=arref]').click();for(let i=0;i<500;i++)__c.passo(.02)});const b=await S(p,()=>[__c.Q.dead,__c.S.we|0,__c.CA.kmh()|0]);
+ await S(p,()=>{document.querySelector('[data-k=cambio]').click();for(let i=0;i<500;i++)__c.passo(.02)});const c=await S(p,()=>[__c.S.we|0,__c.CA.kmh()|0,__c.S.gear]);
+ await S(p,()=>{document.querySelector('[data-k=cambio]').click();document.getElementById('brk').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));for(let i=0;i<500;i++)__c.passo(.02);document.getElementById('brk').dispatchEvent(new KeyboardEvent('keyup',{key:'Enter'}));document.querySelector('[data-g=M]').click();document.getElementById('thr').value=40;for(let i=0;i<250;i++)__c.passo(.02);document.getElementById('gup').click();for(let i=0;i<100;i++)__c.passo(.02)});const d=await S(p,()=>[__c.S.sel,__c.S.gear,__c.CA.kmh()|0]);
+ await S(p,()=>{for(const k of document.querySelectorAll('#sys button')){k.click();for(const m of ['raiox','corte','completo'])document.querySelector('[data-m='+m+']').click();document.querySelector('[data-t=pecas]').click();const ids=[...document.querySelectorAll('#list button')].map(b=>b.dataset.id);for(const i of ids)document.querySelector('#list [data-id='+i+']').click();document.querySelector('[data-t=painel]').click()}});await p.waitForTimeout(800);
+ console.log('sem rad',a,'recolocado',b,'sem câmbio',c,'manual',d,'textos vazios',await S(p,()=>Object.values(__c.PC).filter(q=>!(q.txt.f&&q.txt.h&&q.txt.m&&q.txt.x)).map(q=>q.name)))},
+geral:async(p,s)=>{await p.waitForTimeout(1000);await s('b_geral');console.log(await S(p,()=>__c.ren.info.render.calls+' chamadas '+__c.ren.info.render.triangles))},
+fisica:async(p,s)=>{console.log(await p.evaluate(()=>{const c=__c,o=[];c.st.playing=false;const run=(t,f)=>{for(let i=0;i<t*50;i++){c.passo(.02);f&&f()}},th=v=>document.getElementById('thr').value=v,R=(n)=>o.push(n+': T='+c.Q.T.toFixed(0)+' fan='+c.Q.fan+' ab='+c.Q.ab.toFixed(2)+' cat='+c.Q.cat.toFixed(0)+' eff='+c.Q.eff.toFixed(2)+' v='+c.CA.kmh().toFixed(0)+' g='+c.S.gear+' kml='+c.Q.kml.toFixed(1)+' co='+c.Q.co.toFixed(1)+' kg='+c.sus.F.map(f=>(f/9.81).toFixed(0)));
+run(20);R('cruzeiro');th(100);run(35);R('fundo');let mn=1e9,pm=0;c.st.brk=1;run(3,()=>{pm=Math.max(pm,c.sus.p)});R('freando arfagem='+(pm*57.3).toFixed(2)+'°');run(6);c.st.brk=0;th(0);c.S.sel='N';run(60);R('parado');
+c.Q.T=c.Q.cat=25;let t89=0,tc=0,t=0;run(60,()=>{t+=.02;if(!t89&&c.Q.T>89)t89=t;if(!tc&&c.Q.eff>.5)tc=t});R('frio: 89° em '+t89.toFixed(0)+'s, cat em '+tc.toFixed(0)+'s');
+c.S.sel='D';th(45);run(25);R('45%');document.querySelector('[data-p=Subida]').click();run(25);R('subida');document.querySelector('[data-p=Lisa]').click();
+th(20);run(20);document.getElementById('dir').value=-60;run(4);R('curva roll='+(c.sus.r*57.3).toFixed(2)+' ay='+c.sus.ay.toFixed(1)+' ang='+c.sus.ang.map(a=>(a*57.3).toFixed(1)));document.getElementById('dir').value=0;
+c.st.brk=1;run(8);c.st.brk=0;th(9);run(12);document.querySelector('[data-p=Lombadas]').click();let mx=0,mi=0;run(15,()=>{mx=Math.max(mx,...c.sus.comp);mi=Math.min(mi,...c.sus.comp)});R('lombada comp '+mi.toFixed(1)+' a '+mx.toFixed(1));
+c.ASM.arref.on=false;th(40);let te=0;t=0;run(60,()=>{t+=.02;if(!te&&c.Q.T>118)te=t});R('sem radiador 118° em '+te.toFixed(0)+'s dead='+c.Q.dead);return o.join('\n')}))},
+mont:async(p,s)=>{await S(p,()=>{document.querySelector('[data-t=mont]').click();document.querySelector('[data-k="*"]').click()});await p.waitForTimeout(6000);await s('b_mont')},
+corte:async(p,s)=>{await S(p,()=>{document.querySelector('[data-m=corte]').click();document.querySelector('[data-s=motor]').click()});await p.waitForTimeout(3000);await s('b_mcorte')},
+escape:async(p,s)=>{await S(p,()=>document.querySelector('[data-s=escape]').click());await p.waitForTimeout(3500);await s('b_escape')},
+solido:async(p,s)=>{await S(p,()=>{document.querySelector('[data-m=completo]').click()});await p.waitForTimeout(1200);await s('b_solido')},
+frente:async(p,s)=>{await S(p,()=>{document.querySelector('[data-m=completo]').click();document.querySelector('[data-v=frente]').click()});await p.waitForTimeout(3000);await s('b_frente')},
+pecas:async(p,s)=>{await S(p,()=>{document.querySelector('[data-s=suspensao]').click();document.querySelector('[data-p=Lombadas]').click();document.querySelector('[data-t=pecas]').click()});await p.waitForTimeout(2500);await p.click('[data-id=amort]');await p.waitForTimeout(1500);await s('b_pecas')},
+baixo:async(p,s)=>{await S(p,()=>{document.querySelector('[data-v=baixo]').click()});await p.waitForTimeout(3000);await s('b_baixo')},
+};
+require('./shot')({width:1100,height:760},async(p,s)=>{await p.evaluate(()=>__c.ren.setPixelRatio(1));await J[k](p,s)},{w:3500}).catch(e=>{console.log(k,e.message.slice(0,300));process.exit(1)});

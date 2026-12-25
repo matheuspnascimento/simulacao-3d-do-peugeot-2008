@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Peugeot 2008 em 3D</title>
+<meta name="claude:search" content="Simulação 3D interativa do Peugeot 2008 Griffe 1.6 2019, em português: motor EC5, câmbio automático AT6, arrefecimento, escape, suspensão, freios, direção, combustível, ar-condicionado e elétrica. A pessoa dirige, desmonta conjuntos, clica nas peças e acompanha fluidos e gráficos. Carroceria de vidro sobre fundo claro, painéis técnicos e acento vermelho. Também: car simulator, carro em corte, raio-X de carro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#101113;--mut:#5d6067;--line:#d3d6da;--red:#e4002b;--pan:rgba(255,255,255,.88);--col:246px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#dfe3e9;color:var(--ink);font:14px/1.45 Inter,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+button{font:500 12px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0;min-height:28px;padding:0 9px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+button.r[aria-pressed=true],#play{background:var(--red);border-color:var(--red);color:#fff}
+#app{position:relative;height:100%;overflow:hidden;background:linear-gradient(#f4f4f5 0,#eeeff1 48%,#cfd6df 100%);transition:background .4s}
+#app.fire{background:#0d0d10}
+#cv{position:absolute;inset:0;overflow:hidden}
+#cv canvas{position:absolute;inset:0;display:block;touch-action:none;cursor:grab}
+#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lead path{fill:none;stroke:#33363b;stroke-width:1}
+.co{position:absolute;left:0;top:0;pointer-events:none;font-size:12px;line-height:1.3;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff,0 0 8px #fff}
+.co b{display:block;font-weight:700}.co span{color:#3e4147}
+.lab{position:absolute;left:0;top:0;pointer-events:none;width:20px;height:20px;border-radius:50%;color:#fff;font:700 12px/20px Inter,Arial,sans-serif;text-align:center}
+#tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:4px 9px;white-space:nowrap}
+#load{position:absolute;inset:0;display:grid;place-content:center;color:var(--mut);text-align:center;padding:30px}
+.side{position:absolute;top:0;bottom:0;width:calc(var(--col) + 40px);padding:20px;display:flex;flex-direction:column;gap:6px;pointer-events:none;overflow-y:auto;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+.side>*{pointer-events:auto;flex:none}
+#L{left:0}#R{right:0}
+.sp{flex:1 0 8px!important;pointer-events:none}
+.p{background:var(--pan);border:1px solid #fff;padding:10px 12px}
+.hd{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut)}
+.hd b{color:var(--ink);font-weight:700}
+.hd b,.cap{letter-spacing:.04em;text-transform:uppercase}
+.cap{font-size:11px;color:var(--mut)}
+h1{font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+#ttl::before{content:"";display:block;width:32px;height:3px;background:var(--red);margin-bottom:9px}
+#app.fire #ttl{color:#fff}#app.fire #ttl .cap,#app.fire #mid,#app.fire #rp span:not(.big){color:#e3e4e7}#app.fire #ttl,#app.fire #rp,#app.fire #leg,#app.fire #mid{text-shadow:0 0 5px #000,0 0 9px #000}#app.fire #mid button{text-shadow:none}
+.big{font:400 44px/1.05 Anton,Impact,"Arial Narrow",sans-serif;color:var(--red);letter-spacing:0;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#d4d7db;position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+#rp{margin-bottom:10px}#rp .hd{margin-top:3px;font-size:11px}#rp .t{display:flex;justify-content:space-between;align-items:flex-end}
+svg.g{display:block;width:100%;height:auto;margin-top:4px}
+svg.g text{font:10.5px Inter,Arial,sans-serif;fill:var(--mut)}
+svg.g text.k{fill:var(--ink);font-weight:600}
+#vt{cursor:ew-resize;touch-action:none}
+.f{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px;margin-top:4px}.f b{color:var(--ink)}
+label{display:block;font-size:12px;color:var(--mut);margin-top:7px}label b{float:right;color:var(--ink)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:20px;margin:0;background:linear-gradient(#bfc3c9,#bfc3c9) center/100% 2px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:var(--red);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--red);border:0;border-radius:0}
+#btn{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:5px}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#tabs button{padding:0 4px}
+#nm{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+#fs div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);line-height:1.5}
+#fs div::before{content:"";width:26px;height:2px;background:#ccd0d5}
+#fs .on{color:var(--ink);font-weight:700}#fs .on::before{background:var(--red);height:3px}
+.pr{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);margin-top:7px;padding-top:5px}.pr .big{font-size:34px}
+.pr span:not(.big){font-size:12px;color:var(--mut);line-height:1.3}
+.key{white-space:nowrap;gap:4px;font-size:11.5px;color:var(--mut);display:flex;justify-content:space-between;margin-top:4px;font-variant-numeric:tabular-nums}.key b{color:var(--ink)}
+.key span::before,#leg span::before{content:"";display:inline-block;width:11px;height:2.5px;background:var(--c);vertical-align:middle;margin-right:5px}
+#opt .cap{margin:5px 0 3px}#opt .cap:first-child{margin-top:0}
+.bt{display:flex;flex-wrap:wrap;gap:4px}.bt button{padding:0 8px;font-size:12px}
+.txt h2{font-size:21px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
+.txt h3{font-size:12px;font-weight:700;margin:11px 0 2px;color:var(--ink)}
+.txt p{font-size:14px;color:#2c2e32}
+.txt .row{display:flex;gap:5px;margin-top:12px}.txt .row button{flex:1;padding:0 4px}
+#p-pecas,#p-visita{flex:0 1 auto!important;overflow-y:auto;min-height:220px;background:rgba(255,255,255,.95)}
+#list{border-top:1px solid var(--line);margin-top:12px}
+#list button{display:block;width:100%;text-align:left;border:0;background:none;font-size:13px;min-height:32px;padding:0 7px}
+#list button:hover{background:#eceef0}#list button.on{background:var(--red);color:#fff}#list button.off{text-decoration:line-through;color:var(--mut)}
+#leg{position:absolute;top:24px;left:var(--gap,290px);right:var(--gap,290px);display:flex;justify-content:center;flex-wrap:wrap;gap:2px 16px;font-size:12px;pointer-events:none;color:#3e4147}
+#app.fire #leg{color:#d5d7db}
+#mid{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);text-align:center;font-size:12px;color:#4d5057;width:max-content;max-width:calc(100% - 2*var(--gap,290px))}
+#ord{display:flex;justify-content:center;align-items:center;margin:7px 0 6px}
+#ord i{width:14px;height:1px;background:#8d9198}
+#ord button{width:34px;height:34px;min-height:0;border-radius:50%;padding:0;font-weight:700;background:rgba(255,255,255,.75);color:var(--ink)}
+#ord button.t{border:2px solid var(--ink)}#app.fire #ord button.t{border-color:#fff;outline:1px solid #000}
+#bf{padding:0 16px;font-weight:700;border-color:var(--red);color:var(--red)}#bf[aria-pressed=true]{color:#fff}#mid .h{display:block;margin-top:7px}
+#ord button.f{background:var(--red);color:#fff;border-color:var(--red)}#ord button.t.f{box-shadow:0 0 0 2px var(--ink)}
+.note{font-size:12px!important;color:var(--mut)!important;margin-top:8px!important}
+#app.hide .side,#app.hide #mid,#app.hide #leg{visibility:hidden}
+#show{position:absolute;right:16px;bottom:16px}
+[hidden]{display:none!important}
+@media(max-width:1080px){:root{--col:200px}#mid .h{display:none}.key{font-size:10.5px}.key span::before{width:7px;margin-right:3px}#leg{gap:2px 10px}.side{padding:14px}#leg{top:14px}}
+@media(pointer:coarse){button{min-height:38px}input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:18px;height:18px}#list button{min-height:42px}.side{pointer-events:auto}}
+@media(max-height:560px){#leg,#mid .q,#mid .h{display:none}#mid{bottom:10px}}
+@media(max-width:760px){
+ html,body{height:auto}#app{height:auto;overflow:visible;display:flex;flex-direction:column;gap:6px;padding-bottom:24px}
+ #cv{position:sticky;top:0;height:50vh;height:50svh;inset:auto;flex:none;order:0;z-index:3;background:linear-gradient(#f4f4f5,#d5dbe3);border-bottom:1px solid #b9bfc8}
+ #app.fire #cv{background:#0d0d10}#app.fire{background:#dfe3e9}
+ #leg{position:sticky;top:0;z-index:4;order:-1;left:0;right:0;padding:7px 10px;background:#f4f4f5;gap:8px;flex-wrap:nowrap;white-space:nowrap;font-size:11px;height:31px;margin-bottom:-6px}#leg span::before{margin-right:3px;width:8px}#cv{top:31px}
+ #app.fire #leg{color:#3e4147}#app.fire #ttl{color:var(--ink)}#app.fire #ttl .cap,#app.fire #mid{color:var(--mut)}#app.fire #ttl,#app.fire #leg,#app.fire #mid{text-shadow:none}#app #bf{min-height:44px}
+ #mid{position:static;transform:none;width:auto;max-width:none;order:1;padding:12px 16px 4px}#ord button{width:44px;height:44px;min-height:0}
+ .side{display:contents}.side>*{margin-inline:16px}.sp,#rp{display:none}#ttl{order:1}#ctl{order:2}#opt{order:3}#tabs{order:4}#cy,.cc,.txt{order:5}#L .dg{order:6}#mid .h{display:none}#p-pecas,#p-visita{overflow:visible}
+ .bt button,button{font-size:14px;min-height:42px}.txt p{font-size:16px}.cap,.hd,label,.key,.f,.pr span:not(.big),#fs div{font-size:13px}#list button{font-size:15px}
+ svg.g{max-width:430px;margin-inline:auto}#show{position:fixed;z-index:5}
+}
+/* específico do carro */
+#pista button{flex:auto;font-size:11.5px}
+@media(min-width:761px) and (max-height:959px){[data-dg=biela] .dg:has(#dy),[data-dg=peso] .dg:has(#sc){display:none}#ctx p:not(.note){display:none}#rp{margin-bottom:4px}.side{gap:5px;padding-block:14px}#ctl label{margin-top:4px}#opt .bt button,#ctl button{min-height:25px;padding-block:0}#opt .cap{margin:4px 0 2px}}
+#sys{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 5px;margin:7px 0 6px;max-width:640px}
+#sys button{background:rgba(255,255,255,.8);padding:0 10px}#sys button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#msg{min-height:18px;color:var(--red);font-weight:700;font-size:13px;text-shadow:0 0 4px #fff,0 0 8px #fff}
+.seg{display:flex;gap:4px;margin-top:6px}.seg button{flex:1;padding:0 2px;font-size:12px}
+#btn{grid-template-columns:1.6fr 1fr 1fr}
+.row2{display:grid;grid-template-columns:78px minmax(0,1fr) 58px;gap:7px;align-items:center;font-size:12px;color:var(--mut);margin-top:5px}.row2 b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row2 i{height:7px;background:#d4d7db;position:relative;display:block}.row2 u{position:absolute;inset:0 auto 0 0;background:var(--red)}
+#els{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}#els span{border:1px solid var(--line);text-align:center;font-size:11px;padding:3px 0;color:var(--mut);background:#fff}#els .on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+#p-mont{overflow-y:auto;min-height:220px;background:rgba(255,255,255,.95);flex:0 1 auto!important}.as{border-top:1px solid var(--line);padding:9px 0}.as>div{display:flex;justify-content:space-between;align-items:center;gap:8px}.as b{font-size:14px}.as p{font-size:12.5px;color:var(--mut);margin-top:3px}
+#ctx p{font-size:12.5px;color:#2c2e32;margin-top:7px}#ctx h2{font-size:17px;line-height:1.2;margin-top:2px}
+.sw{width:28px;padding:0!important}.sw[aria-pressed=true]{outline:2px solid var(--red);outline-offset:1px}
+.co{max-width:170px;width:max-content;white-space:normal}.co span{white-space:normal;display:block}
+@media(max-width:1080px){.co span{display:none}}
+@media(max-width:760px){.co{font-size:11px;max-width:92px;white-space:normal!important}#sys{justify-content:flex-start;max-width:none}#msg:empty{display:none}#msg{min-height:0}#ctx{order:4!important}#p-mont{overflow:visible;order:5}#leg{justify-content:flex-start!important;overflow-x:auto;gap:12px!important;pointer-events:auto!important;scrollbar-width:none;max-width:100vw}#leg span{flex:none}#hudm{display:flex!important}#lead{z-index:0}}
+#hudm{display:none;position:absolute;left:12px;right:12px;bottom:8px;justify-content:space-between;align-items:flex-end;pointer-events:none;font-size:12px;color:#3e4147}#hudm b{font:400 26px/1 Anton,Impact,"Arial Narrow",sans-serif;color:var(--red);margin-right:4px}
+dialog{width:min(640px,calc(100% - 24px));max-height:86%;border:0;border-top:3px solid var(--red);padding:20px;color:var(--ink);background:#fbfcfc;font-size:15px;line-height:1.5}dialog::backdrop{background:#11131588}dialog h2{font-size:17px;margin:16px 0 6px}dialog h2:first-of-type{margin-top:0}dialog ul{padding-left:18px;margin:0}dialog li{margin-bottom:6px}dialog a{color:inherit}#ax{float:right}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="app">
+  <div id="cv"><div id="load">Montando o carro em 3D…<br>Se nada aparecer, verifique a conexão.</div><svg id="lead" aria-hidden="true"></svg><div id="tip" hidden></div><div id="hudm"><span><b id="m-v">0</b>km/h</span><span id="m-g"></span><span><b id="m-r">0</b>rpm</span></div></div>
+  <div id="leg"></div>
+  <div class="side" id="L">
+    <div id="ttl"><h1>2008 · Griffe 1.6</h1><p class="cap">2019 • EC5 16V • AT6 • dianteira</p></div>
+    <div id="rp"><div class="t"><span class="big" id="o-big"></span><span>6500</span></div><div class="bar"><i id="rbar"></i></div><div class="hd"><span>0</span><span>rotações por minuto</span></div></div>
+    <div class="p dg"><div class="hd"><b>Biela-manivela</b><span id="sc-a"></span></div><svg class="g" id="sc" viewBox="0 0 210 108" role="img" aria-label="Esquema do mecanismo biela-manivela do cilindro 1"></svg><p class="f">r <b>4,10 cm</b> · curso <b>82 mm</b> · Ø <b>78,5 mm</b></p></div>
+    <div class="p dg"><div class="hd"><b>Peso nas rodas</b><span>vista de cima, kg</span></div><svg class="g" id="dy" viewBox="0 0 210 112" role="img" aria-label="Carga em cada roda e curso da suspensão"></svg></div>
+    <div class="sp"></div>
+    <div class="p" id="ctl"><div id="btn"><button id="play">Pausar</button><button id="gdn" aria-label="Marcha anterior">−</button><button id="gup" aria-label="Próxima marcha">+</button></div>
+      <div class="seg" id="sel" aria-label="Seletor do câmbio"></div>
+      <label>Acelerador <b id="o-thr"></b><input id="thr" type="range" min="0" max="100" value="22"></label>
+      <label>Volante <b id="o-dir"></b><input id="dir" type="range" min="-100" max="100" value="0"></label>
+      <div class="seg"><button id="brk">Frear (segure)</button></div>
+      <div class="seg" id="pista" aria-label="Pista"></div>
+      <label>Giro do motor na tela <b id="o-gir"></b><input id="gir" type="range" min="0" max="6" value="3"></label></div>
+  </div>
+  <div class="side" id="R">
+    <div id="tabs" role="tablist"></div>
+    <div class="p" id="cy"><div class="hd"><b id="cy-n"></b><span id="cy-a"></span></div><h2 id="nm"></h2><div id="els"></div><div class="pr"><span class="big" id="v-v"></span><span>km/h<br><span id="v-c"></span></span></div><div class="bar"><i id="vbar"></i></div></div>
+    <div class="p" id="ctx"></div>
+    <section class="p txt" id="p-pecas" hidden><div id="info"></div><div id="list"></div></section>
+    <section class="p txt" id="p-mont" hidden></section>
+    <div class="sp"></div>
+    <div class="p" id="opt"></div>
+  </div>
+  <div id="mid"><div id="msg" role="status"></div><span class="q"><b>Sistemas</b>: toque para isolar</span><div id="sys"></div><span class="h">Arraste para girar • Role para aproximar • ↑ acelera, ↓ freia, H esconde os painéis</span></div>
+  <button id="show" hidden>Mostrar painéis</button>
+</main>
+<dialog id="about"><button id="ax" aria-label="Fechar">✕</button>
+<h2>O que vem de fonte</h2><ul>
+<li><b>Carro:</b> 4.159 × 1.739 × 1.583 mm, entre-eixos 2.542 mm, 1.236 kg, tanque 55 L, porta-malas 355 L, pneus 205/60 R16, McPherson na frente, eixo de torção atrás, direção elétrica.</li>
+<li><b>Motor EC5:</b> 1.587 cm³, 78,5 × 82 mm, 12,5:1, 118 cv a 5.750 rpm e 16,1 kgfm a 4.750 rpm (etanol), correia dentada, bloco de ferro, comando de admissão variável.</li>
+<li><b>Desempenho publicado:</b> 0 a 100 km/h em 11,9 s (outras fontes: 12,4 s) e máxima de 186 km/h. Arrasto e perdas da simulação foram ajustados para chegar perto disso.</li>
+<li><b>Termostática a 89 °C e alerta a 118 °C:</b> de um documento do 206 com o TU5JP4, motor do qual o EC5 deriva. Não achei o valor específico do EC5.</li>
+<li><b>Câmbio AT6:</b> relações publicadas para o Aisin; diferencial 3,683 da ficha do 2008 ano 2020.</li></ul>
+<h2>O que é estimativa ou desenho meu</h2><ul>
+<li><b>Escape na frente e admissão atrás do motor:</b> é o arranjo que conheço desta família de motores, mas não consegui confirmá-lo em documento. Basta abrir o capô do seu carro para conferir.</li>
+<li>Carroceria: modelada no Blender por mim, medida em fotos do 2008. Não é o modelo 3D da fábrica.</li>
+<li>Forma e posição exata das peças, trajeto de tubos, mangueiras e fios; comprimento da biela; número de discos do câmbio.</li>
+<li>Rigidez de molas e amortecedores, temperaturas da ventoinha, consumo, eficiência do catalisador, curva de torque entre os pontos da ficha e pontos de troca.</li>
+<li>O aquecimento corre 20 vezes mais rápido que o real. Motor e câmbio giram em câmera lenta; rodas e pista, em tempo real.</li>
+<li>Serve para entender o funcionamento, não para diagnóstico nem medida de peça.</li></ul>
+<h2>Fontes</h2><p>Consultadas por resultados de busca, sem abrir as páginas: <a href="https://www.fichacompleta.com.br/en/carros/peugeot/2008-griffe-1-6-at-2019">Ficha Completa, 2008 Griffe 1.6 AT 2019</a>, <a href="https://www.icarros.com.br/catalogo-zero-km/marcas/peugeot/2008/griffe-1.6-16v-aut-flex-2019-2019/ficha-tecnica">iCarros</a>, <a href="https://motorshow.com.br/primeiras-impressoes-peugeot-2008-ganha-plastica-em-boa-hora/">Motor Show</a>, <a href="https://www.autoo.com.br/peugeot/2008/2020/griffe-16-16v-flex-automatico-4p/">AUTOO</a>, <a href="https://omecanico.com.br/o-motor-psa-ec5-tem-manutencao-facil-como-o-tu5jp4/">O Mecânico, motor EC5</a>, <a href="https://peugeot206cc.co.uk/repair-206/206/info/gb/b1bbmek3.htm">documento do TU5JP4</a>.</p>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>

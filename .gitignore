@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+testes/saida/
+*.blend
+*.blend1
+*.pkl
+*.log
+.env*
+blender/carroceria/fotos/
+blender/carroceria/*.png
+blender/carroceria/carro.glb
+blender/carroceria/g.npz

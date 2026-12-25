@@ -1,0 +1,1 @@
+const L=process.argv[2].split(',');require('./shot')({width:1000,height:640},async(p,s)=>{await p.evaluate(()=>__c.ren.setPixelRatio(1));for(const k of L){await p.evaluate(k=>document.querySelector(k=='vidro'?'[data-m=raiox]':`[data-s=${k}]`).click(),k);await p.waitForTimeout(3000);await s('b_'+k)}},{w:4500}).catch(e=>{console.log(e.message.slice(0,300));process.exit(1)})
